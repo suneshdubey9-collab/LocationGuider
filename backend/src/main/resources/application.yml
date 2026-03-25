@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: locationguider-backend
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+
+location-guider:
+  open-route-service:
+    base-url: https://api.openrouteservice.org
+    api-key: ${ORS_API_KEY:}
+  overpass:
+    base-url: https://overpass-api.de/api
+    radius-meters: 3000
+    max-items-per-category: 8
+  route-sampling:
+    interval-km: 25.0
+
+logging:
+  level:
+    com.locationguider.backend: INFO
